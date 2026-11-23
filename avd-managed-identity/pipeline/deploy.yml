@@ -1,0 +1,75 @@
+# deploy.yml - AVD scale-out pipeline
+# Runs automatically when a scale-out PR is merged to main (GitOps).
+# Authentication: service connection with workload identity federation (no client secret).
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - labs/avd-managed-identity/parameters/main.bicepparam
+      - labs/avd-managed-identity/bicep/*
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - labs/avd-managed-identity/*
+
+variables:
+  serviceConnection: 'sc-avd-lab-wif'       # workload identity federation service connection
+  resourceGroupName: 'rg-avd-lab'
+  labPath: 'labs/avd-managed-identity'
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Validate
+    displayName: Build and what-if
+    jobs:
+      - job: whatif
+        steps:
+          - task: AzureCLI@2
+            displayName: Bicep build + what-if
+            inputs:
+              azureSubscription: $(serviceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                az bicep build --file $(labPath)/bicep/main.bicep
+                az deployment group what-if \
+                  --resource-group $(resourceGroupName) \
+                  --template-file $(labPath)/bicep/main.bicep \
+                  --parameters $(labPath)/parameters/main.bicepparam
+
+  - stage: Deploy
+    displayName: Deploy session host batch
+    dependsOn: Validate
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: deploy
+        environment: avd-lab            # add an approval check here if you want a second human gate
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: az deployment group create
+                  inputs:
+                    azureSubscription: $(serviceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      az deployment group create \
+                        --name avd-scaleout-$(Build.BuildId) \
+                        --resource-group $(resourceGroupName) \
+                        --template-file $(labPath)/bicep/main.bicep \
+                        --parameters $(labPath)/parameters/main.bicepparam \
+                        --query properties.outputs.deployedSessionHosts.value -o tsv

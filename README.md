@@ -11,6 +11,7 @@ to be deployed, tested and cleaned up again.
 | [`azure-aisearch-rag`](azure-aisearch-rag/) | Chat with your own documents: RAG with Azure AI Search and Bicep | AI Search (Basic) + storage + embedding deployment, managed identity everywhere, hybrid search with citations |
 | [`azure-policy-ai`](azure-policy-ai/) | Azure Policy for AI: approved models, no API keys, allowed regions | Policy initiative (subscription scope) + RG assignment: deny local auth, allowed locations, network audit, approved models only |
 | [`azure-apim-ai-gateway`](azure-apim-ai-gateway/) | An AI Gateway with Azure API Management: token limits per team | APIM (Developer) in front of Azure OpenAI, managed-identity backend, `llm-token-limit` per APIM subscription — team A throttles while team B keeps working |
+| [`avd-managed-identity`](avd-managed-identity/) | AVD host pools with managed identity in Bicep (and an agent that scales them out) | AVD host pool with system-assigned identity, token rotation via `listRegistrationTokens()`, Entra-joined session hosts in batches — plus `AGENTS.md`, playbook and skill so a coding agent scales the pool out via a PR |
 
 ## Conventions
 
