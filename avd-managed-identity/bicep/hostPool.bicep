@@ -35,6 +35,9 @@ param tokenValidityHours int = 4
 @description('Do not set manually. Used to calculate the token expiration time.')
 param baseTime string = utcNow('u')
 
+// A user-assigned managed identity is a valid alternative (GA since Sept 2026):
+// identity: { type: 'UserAssigned', userAssignedIdentities: { '<uaiResourceId>': {} } }
+// It requires API 2026-04-16 or newer - this API version only allows SystemAssigned.
 resource hostPool 'Microsoft.DesktopVirtualization/hostPools@2025-10-10' = {
   name: hostPoolName
   location: location
