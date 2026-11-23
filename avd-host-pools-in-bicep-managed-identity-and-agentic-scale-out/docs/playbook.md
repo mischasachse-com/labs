@@ -8,7 +8,7 @@ Variables used below:
 | `RG` | `rg-avd-lab` |
 | `HP` | `hp-avd-lab` |
 | `PREFIX` | `vm-avdlab` |
-| `PIPELINE` | `avd-managed-identity-deploy` |
+| `PIPELINE` | `avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out-deploy` |
 | `N` | number of session hosts the user asked for |
 
 ---

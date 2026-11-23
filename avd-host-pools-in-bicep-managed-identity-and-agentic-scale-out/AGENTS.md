@@ -23,6 +23,6 @@ Keep this file short. The detailed procedure lives in `docs/playbook.md`.
 
 ## Environment facts
 - Azure DevOps org/project: configured with `az devops configure --defaults` (check with `az devops configure --list`)
-- Pipeline name: `avd-managed-identity-deploy`
+- Pipeline name: `avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out-deploy`
 - Resource group: `rg-avd-lab` - Host pool: `hp-avd-lab` - VM prefix: `vm-avdlab`
 - Tools you may use: `git`, `az` (with `bicep`, `desktopvirtualization` and `azure-devops` extensions)

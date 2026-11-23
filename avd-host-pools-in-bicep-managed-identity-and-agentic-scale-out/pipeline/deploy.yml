@@ -8,8 +8,8 @@ trigger:
       - main
   paths:
     include:
-      - labs/avd-managed-identity/parameters/main.bicepparam
-      - labs/avd-managed-identity/bicep/*
+      - labs/avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out/parameters/main.bicepparam
+      - labs/avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out/bicep/*
 
 pr:
   branches:
@@ -17,12 +17,12 @@ pr:
       - main
   paths:
     include:
-      - labs/avd-managed-identity/*
+      - labs/avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out/*
 
 variables:
   serviceConnection: 'sc-avd-lab-wif'       # workload identity federation service connection
   resourceGroupName: 'rg-avd-lab'
-  labPath: 'labs/avd-managed-identity'
+  labPath: 'labs/avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out'
 
 pool:
   vmImage: ubuntu-latest

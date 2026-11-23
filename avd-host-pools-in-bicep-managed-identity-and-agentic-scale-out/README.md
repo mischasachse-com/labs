@@ -1,8 +1,8 @@
-# avd-managed-identity
+# avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out
 
-Companion lab for the blog post *"AVD host pools with managed identity in
-Bicep (and an agent that scales them out)"* on
-[mischasachse.com](https://mischasachse.com).
+Companion lab for the blog post *"AVD host pools in Bicep: managed identity
+and agentic scale-out"* on
+[mischasachse.com](https://mischasachse.com/avd-host-pools-in-bicep-managed-identity-and-agentic-scale-out/).
 
 Two ideas in one lab:
 
