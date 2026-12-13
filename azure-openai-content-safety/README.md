@@ -1,8 +1,8 @@
 # Lab: Azure OpenAI content filters and Prompt Shields with Bicep
 
 Blog post: **Content Safety and Prompt Shields: stopping jailbreaks
-before they reach your model**  
-Series: Azure AI with Bicep (part 8 of ongoing series)  
+before they reach your model**\
+Series: Azure AI with Bicep (part 8 of ongoing series)\
 Repo path: `labs/azure-openai-content-safety/`
 
 ## What this lab proves
